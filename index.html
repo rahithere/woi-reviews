@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>WOI EVENTS | Share your experience</title>
+  <meta name="theme-color" content="#2a0a10">
+  <link rel="icon" href="assets/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Mulish:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <header class="brand">
+      <img class="logo" src="assets/logo.png" alt="WOI EVENTS logo">
+      <h1 id="company">WOI EVENTS</h1>
+      <p id="tagline" class="tagline"></p>
+    </header>
+
+    <section class="how" aria-label="How to leave a review">
+      <h2>How to leave your review</h2>
+      <ol id="steps"></ol>
+    </section>
+
+    <section aria-label="Suggested reviews">
+      <div class="list-head">
+        <h2>Pick a review</h2>
+        <button id="refresh" class="btn-ghost" type="button">Refresh</button>
+      </div>
+      <div id="list" class="list" aria-live="polite"></div>
+      <p class="note">Suggestions only. Please edit the review so it matches your own experience.</p>
+    </section>
+  </main>
+
+  <div class="dock">
+    <button id="next" class="btn-next" type="button">Next: open review page</button>
+    <p id="hint" class="hint" role="status"></p>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="blocks.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

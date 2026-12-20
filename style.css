@@ -1,0 +1,242 @@
+:root {
+  --black: #000000;
+  --red: #a5182d;
+  --red-deep: #8a1224;
+  --rose: #e0506a;
+  --white: #ffffff;
+  --soft: rgba(255, 255, 255, 0.82);
+  --radius: 16px;
+  --col: 480px; /* width of the mobile column (also used on PC) */
+  --overlay: rgba(
+    0,
+    0,
+    0,
+    0.72
+  ); /* simple black overlay on the photo. Raise for darker */
+  font-family:
+    "Mulish",
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    sans-serif;
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+body {
+  color: var(--white);
+  background: var(
+    --black
+  ); /* on PC this solid colour fills the sides. Use #fff for white */
+  min-height: 100vh;
+  padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Photo with flat black overlay: fills the phone screen */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(var(--overlay), var(--overlay)),
+    url("assets/bg.png") center/cover no-repeat;
+}
+
+.wrap {
+  max-width: var(--col);
+  margin: 0 auto;
+  padding: calc(28px + env(safe-area-inset-top, 0px)) 18px 8px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+.logo {
+  width: 92px;
+  height: auto;
+  display: block;
+  margin: 0 auto 10px;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+}
+h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 2rem;
+  letter-spacing: 0.14em;
+  margin: 0;
+}
+.tagline {
+  margin: 6px 0 0;
+  color: var(--soft);
+  font-size: 0.95rem;
+}
+
+h2 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+  font-size: 1.15rem;
+  margin: 0;
+}
+
+.how {
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin-bottom: 22px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.how ol {
+  margin: 10px 0 0;
+  padding-left: 1.25rem;
+  color: var(--soft);
+  line-height: 1.55;
+  font-size: 0.97rem;
+}
+.how li + li {
+  margin-top: 4px;
+}
+
+.list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+.btn-ghost {
+  appearance: none;
+  background: transparent;
+  color: var(--white);
+  border: 1.5px solid rgba(255, 255, 255, 0.7);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font:
+    600 0.92rem "Mulish",
+    sans-serif;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.list {
+  display: grid;
+  gap: 12px;
+}
+.card {
+  background: var(--red);
+  border-radius: var(--radius);
+  padding: 16px 16px 14px;
+  border: 2px solid transparent;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+}
+.card.picked {
+  border-color: var(--white);
+  background: var(--red-deep);
+}
+.card p {
+  margin: 0 0 12px;
+  line-height: 1.55;
+  font-size: 1rem;
+}
+.copy {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--red-deep);
+  padding: 8px 18px;
+  font:
+    700 0.9rem "Mulish",
+    sans-serif;
+}
+.copy:hover {
+  background: #ffe9ed;
+}
+.card.picked .copy {
+  background: var(--rose);
+  color: var(--white);
+}
+
+.note {
+  color: var(--soft);
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 16px 0 0;
+}
+
+/* Bottom Next bar: plain black fade, no colour */
+.dock {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  padding: 12px 18px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.9) 40%);
+}
+.btn-next {
+  display: block;
+  width: 100%;
+  max-width: var(--col);
+  margin: 0 auto;
+  appearance: none;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  background: var(--white);
+  color: var(--red-deep);
+  padding: 15px;
+  font:
+    700 1.05rem "Mulish",
+    sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+.btn-next:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.hint {
+  min-height: 1.2em;
+  text-align: center;
+  margin: 8px 0 0;
+  font-size: 0.88rem;
+  color: var(--soft);
+}
+.hint.warn {
+  color: #ffd1d9;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card {
+    transition:
+      border-color 0.15s,
+      background 0.15s;
+  }
+}
+
+/* PC / tablet: keep the phone-width column in the centre, solid colour on both sides */
+@media (min-width: 601px) {
+  .bg {
+    left: 50%;
+    right: auto;
+    width: var(--col);
+    transform: translateX(-50%);
+  }
+  .dock {
+    left: 50%;
+    right: auto;
+    width: var(--col);
+    transform: translateX(-50%);
+  }
+}
