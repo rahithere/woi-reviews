@@ -19,7 +19,7 @@
       var keys = Object.keys(seen);
       if (keys.length > 400) { seen = {}; }
       localStorage.setItem(KEY, JSON.stringify(seen));
-    } catch (e) {}
+    } catch (e) { }
   }
 
   // ---- generator ----
@@ -64,7 +64,7 @@
     ta.value = text; ta.setAttribute("readonly", "");
     ta.style.position = "fixed"; ta.style.opacity = "0";
     document.body.appendChild(ta); ta.select();
-    try { document.execCommand("copy"); } catch (e) {}
+    try { document.execCommand("copy"); } catch (e) { }
     document.body.removeChild(ta);
   }
 
@@ -96,7 +96,6 @@
 
   $("refresh").addEventListener("click", render);
   $("next").addEventListener("click", function () {
-    if (!selected) { setHint("Tap Copy on a review first.", true); return; }
     window.open(cfg.reviewLink, "_blank", "noopener");
   });
 
