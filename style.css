@@ -38,14 +38,14 @@ body {
 }
 
 /* Photo with flat black overlay: fills the phone screen */
-.bg {
+/* .bg {
   position: fixed;
   inset: 0;
   z-index: -1;
   background:
     linear-gradient(var(--overlay), var(--overlay)),
     url("assets/bg.png") center/cover no-repeat;
-}
+} */
 
 .wrap {
   max-width: var(--col);

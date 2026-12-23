@@ -14,7 +14,6 @@ window.WOI_CONFIG = {
   // Steps shown at the top of the page
   steps: [
     "Tap Copy on the review you like.",
-    "Tap Next to open our Google review page.",
-    "Paste it, change a few words to match your experience, and post."
+    "Click Next to write a fresh review",
   ]
 };

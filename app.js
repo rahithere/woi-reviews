@@ -27,11 +27,15 @@
   function fill(t) { return t.replace(/\{company\}/g, cfg.companyName); }
 
   function makeReview() {
+    // 35% of the time: a ready short one-liner (if the list exists)
+    if (blocks.oneLiners && blocks.oneLiners.length && Math.random() < 0.35) {
+      return fill(pick(blocks.oneLiners));
+    }
     var parts = [];
-    if (Math.random() < 0.65) parts.push(pick(blocks.openings));
+    if (Math.random() < 0.4) parts.push(pick(blocks.openings));
     parts.push(pick(blocks.experiences));
-    if (Math.random() < 0.6) parts.push(pick(blocks.details));
-    if (Math.random() < 0.8) parts.push(pick(blocks.closings));
+    if (Math.random() < 0.35) parts.push(pick(blocks.details));
+    if (Math.random() < 0.5) parts.push(pick(blocks.closings));
     return fill(parts.join(" "));
   }
 
